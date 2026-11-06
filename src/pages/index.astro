@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+type WritingPost = CollectionEntry<'writing'>;
+const posts = ((await getCollection('writing')) as WritingPost[]).filter((x) => !x.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 4);
+---
+<SiteLayout active="home" description="NOMU's independent website: web projects, writing, experiments, and fast little tools.">
+  <div class="home-content">
+      <section class="hero">
+        <h1>NOMU / WWW</h1>
+        <p class="lead">Portfolio, writing, and browser tools.</p>
+      </section>
+      {posts.length > 0 && <section class="section" aria-labelledby="writing-title">
+        <div class="section-heading"><h2 id="writing-title">recent writing</h2></div>
+        <ul class="flat-list">
+          {posts.map(post => <li><div class="entry-meta">{post.data.date.toISOString().slice(0,10)} / {post.data.tags.join(', ')}</div><a href={`/writing/${post.id}/`}><strong>{post.data.title}</strong></a><p>{post.data.description}</p></li>)}
+        </ul>
+        <p class="section-link mono"><a href="/writing/">→ writing archive</a></p>
+      </section>}
+      <section class="section" aria-labelledby="library-title">
+        <div class="section-heading"><h2 id="library-title">library</h2></div>
+        <div class="library-table-wrap">
+          <table class="library-table">
+            <thead><tr><th scope="col">library</th><th scope="col">what it does</th><th scope="col">my use for NOMU</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://delucis.github.io/sweetcorn/">Sweetcorn</a></th><td data-label="what it does">30+ dithering algorithms; native Astro image integration.</td><td data-label="my use for NOMU">Project thumbnails, blog covers, photography.</td></tr>
+              <tr><th scope="row"><a href="https://shaders.paper.design/">Paper Shaders</a></th><td data-label="what it does">Animated GPU dithering, halftones, grain, and noise.</td><td data-label="my use for NOMU">Hero backgrounds and decorative animation.</td></tr>
+              <tr><th scope="row"><a href="https://www.npmjs.com/package/@thi.ng/pixel-dither">@thi.ng/pixel-dither</a></th><td data-label="what it does">Atkinson, Bayer, Floyd–Steinberg, and custom kernels.</td><td data-label="my use for NOMU">Browser-based dithering tool.</td></tr>
+              <tr><th scope="row"><a href="https://pixelarticons.com/">Pixelarticons</a></th><td data-label="what it does">Over 1,000 free pixel-style SVG icons.</td><td data-label="my use for NOMU">Navigation, buttons, utility interface.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+  </div>
+</SiteLayout>

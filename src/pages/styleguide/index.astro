@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const swatches=[['Page','page'],['Surface','surface'],['Ink','ink'],['Links','link'],['Purple','accent'],['Lime','lime'],['Burgundy','burgundy'],['Line','line']];
+---
+<SiteLayout title="styleguide" noindex>
+  <section class="hero"><h1>the hand-built web.</h1><p class="lead">1998 sensibility, contemporary accessibility.</p></section>
+  <section class="section"><div class="section-heading"><h2>color tokens</h2></div>
+    <div class="swatches">{swatches.map(([label,key])=><div class="swatch"><div class={`swatch-color swatch-color-${key}`}></div><strong>{label}</strong><code>--color-{key}</code></div>)}</div>
+  </section>
+  <section class="section"><div class="section-heading"><h2>typography &amp; controls</h2></div>
+    <h1>large editorial heading.</h1><p class="lead">One classic serif font throughout, with visible underlined blue links.</p><p class="mono"><a href="/">underlined hyperlink</a></p>
+    <div class="tool-layout"><label class="form-field"><span>Text input</span><input class="input" placeholder="type something here…" /></label><button class="button" type="button">action button →</button> <button class="button secondary" type="button">secondary</button></div>
+  </section>
+  <section class="section"><div class="section-heading"><h2>12-column grid</h2></div><div class="grid-demo">{Array.from({length:12},(_,i)=><span>{i+1}</span>)}</div><p class="entry-meta">desktop 12 / tablet 8 / mobile 4. Content and sidebars stack on mobile.</p></section>
+</SiteLayout>
+<style>
+.swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1rem; }
+.swatch { display:flex; flex-direction:column; gap:.25rem; min-width:0; }
+.swatch-color {height:65px; border:1px solid var(--color-line-soft);}
+.swatch-color-page {background:var(--color-page)} .swatch-color-surface {background:var(--color-surface)}
+.swatch-color-ink {background:var(--color-ink)} .swatch-color-link {background:var(--color-link)}
+.swatch-color-accent {background:var(--color-accent)} .swatch-color-lime {background:var(--color-lime)}
+.swatch-color-burgundy {background:var(--color-burgundy)} .swatch-color-line {background:var(--color-line)}
+.swatch code {font:.67rem var(--font-ui); overflow-wrap:anywhere;}
+</style>

@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import 'katex/dist/katex.min.css';
+import ArticleDiscussion from '../../components/community/ArticleDiscussion.svelte';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+type WritingPost = CollectionEntry<'writing'>;
+export async function getStaticPaths() {
+  const posts = ((await getCollection('writing')) as WritingPost[]).filter((p) => !p.data.draft);
+  return posts.map(post => ({ params: {slug: post.id}, props: { post } }));
+}
+const { post } = Astro.props as { post: WritingPost };
+const { Content, headings } = await render(post);
+const toc = (headings as MarkdownHeading[]).filter((heading: MarkdownHeading) => heading.depth === 2 || heading.depth === 3);
+---
+<SiteLayout title={post.data.title} description={post.data.description} active="writing">
+  <article class="tool-layout">
+    <header class="hero"><h1>{post.data.title}</h1><p class="lead">{post.data.description}</p><p class="entry-meta">{post.data.date.toISOString().slice(0,10)} / {post.data.tags.join(' / ')}</p></header>
+    {toc.length > 0 && <nav class="article-toc" aria-label="Table of contents">
+      <details open>
+        <summary>contents</summary>
+        <ol>
+          {toc.map((heading) => <li class:list={{ 'toc-subheading': heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ol>
+      </details>
+    </nav>}
+    <div class="prose"><Content /></div>
+  </article>
+  <section class="section tool-layout article-discussion" aria-label="Discussion">
+    <div class="section-heading"><h2>discussion</h2></div>
+    <ArticleDiscussion client:load slug={post.id}/>
+  </section>
+</SiteLayout>
+
+<script>
+  const copyLabel = 'copy code';
+  for (const block of document.querySelectorAll<HTMLElement>('article .prose pre')) {
+    if (block.querySelector('button')) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy';
+    button.textContent = copyLabel;
+    button.setAttribute('aria-label', 'Copy code block');
+    button.addEventListener('click', async () => {
+      const code = block.querySelector<HTMLElement>('code')?.innerText ?? block.innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'copied';
+      } catch {
+        button.textContent = 'copy unavailable';
+      }
+      window.setTimeout(() => { button.textContent = copyLabel; }, 1800);
+    });
+    block.append(button);
+  }
+</script>

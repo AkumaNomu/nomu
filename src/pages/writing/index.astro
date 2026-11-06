@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+type WritingPost = CollectionEntry<'writing'>;
+const posts = ((await getCollection('writing')) as WritingPost[]).filter((x) => !x.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<SiteLayout title="writing" active="writing">
+  <section class="hero"><h1>writing</h1></section>
+  {posts.length > 0 && <section class="section tool-layout"><div class="section-heading"><h2>entries</h2></div><ul class="flat-list">
+    {posts.map(post => <li><div class="entry-meta">{post.data.date.toISOString().slice(0,10)} / {post.data.tags.join(' · ')}</div><a href={`/writing/${post.id}/`}><strong>{post.data.title}</strong></a><p>{post.data.description}</p></li>)}
+  </ul></section>}
+</SiteLayout>

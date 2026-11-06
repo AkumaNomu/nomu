@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { tools } from '../../data/tools';
+import JsonFormatter from '../../components/tools/JsonFormatter.svelte';
+import HashTool from '../../components/tools/HashTool.svelte';
+import ImageConverter from '../../components/tools/ImageConverter.svelte';
+import Base64Tool from '../../components/tools/Base64Tool.svelte';
+import TextVault from '../../components/tools/TextVault.svelte';
+import DitherTool from '../../components/tools/DitherTool.svelte';
+export function getStaticPaths(){return tools.filter(tool=>tool.status === 'working').map(tool=>({params:{slug:tool.slug},props:{tool}}));}
+const {tool} = Astro.props;
+---
+<SiteLayout title={tool.title} active="tools" description={tool.description}>
+  <div class="tool-layout tool-page">
+    {tool.slug === 'json-formatter' && <JsonFormatter client:load />}
+    {tool.slug === 'sha256' && <HashTool client:load />}
+    {tool.slug === 'image-converter' && <ImageConverter client:load />}
+    {tool.slug === 'base64' && <Base64Tool client:load />}
+    {tool.slug === 'aes-gcm' && <TextVault client:load />}
+    {tool.slug === 'image-dither' && <DitherTool client:load />}
+  </div>
+</SiteLayout>

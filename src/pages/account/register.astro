@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AuthForm from '../../components/community/AuthForm.svelte';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<SiteLayout title="register" noindex><section class="hero tool-layout"><h1>register</h1><p class="lead">Username and password only.</p><p class="entry-meta"><a href="/privacy/">privacy</a> / <a href="/community/">community rules</a></p></section>
+  <div class="tool-layout">
+    <AuthForm client:load mode="register" />
+    {turnstileSiteKey && <div class="cf-turnstile turnstile-widget" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
+  </div>
+  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</SiteLayout>

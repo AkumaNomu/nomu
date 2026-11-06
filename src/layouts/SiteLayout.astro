@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import homeIcon from 'pixelarticons/svg/home.svg?raw';
+import workIcon from 'pixelarticons/svg/briefcase.svg?raw';
+import writingIcon from 'pixelarticons/svg/book-open.svg?raw';
+import toolsIcon from 'pixelarticons/svg/grid-2x2-2.svg?raw';
+import aboutIcon from 'pixelarticons/svg/user.svg?raw';
+interface Props { title?: string; description?: string; active?: string; wide?: boolean; noindex?: boolean; }
+const { title = 'NOMU / WWW', description = 'An independent corner of the web: projects, words, and useful little tools.', active = '', wide = false, noindex = false } = Astro.props;
+const links = [
+  { href: '/', name: 'home', icon: homeIcon },
+  { href: '/work/', name: 'work', icon: workIcon },
+  { href: '/writing/', name: 'writing', icon: writingIcon },
+  { href: '/tools/', name: 'tools', icon: toolsIcon },
+  { href: '/about/', name: 'about', icon: aboutIcon }
+];
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').toString();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f4e9" />
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title="NOMU / WWW writing" href="/rss.xml" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>{title === 'NOMU / WWW' ? title : `${title} · NOMU / WWW`}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="pixel-banner" aria-hidden="true"></div>
+      <div class="masthead page-pad">
+        <div>
+          <a class="wordmark" href="/" aria-label="NOMU home">NOMU<span class="slash">/www</span></a>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        {links.map(link => <a href={link.href} aria-current={active === link.name ? 'page' : undefined}><span class="nav-icon" aria-hidden="true" set:html={link.icon}></span>{link.name}</a>)}
+        <a class="nav-end" href="/account/"><span class="nav-icon" aria-hidden="true" set:html={aboutIcon}></span>account</a>
+      </nav>
+    </header>
+    <main id="main" class:list={['page-pad', { 'site-wide': wide }]}><slot /></main>
+  </div>
+</body>
+</html>
