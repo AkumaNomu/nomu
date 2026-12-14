@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import maiCover from '../../assets/work/mai.webp';
+type Project = CollectionEntry<'work'>;
+const covers: Record<string, ImageMetadata> = { mai: maiCover };
+export async function getStaticPaths() { const projects = (await getCollection('work')) as Project[]; return projects.map((project) => ({ params: { slug: project.id }, props: { project } })); }
+const { project } = Astro.props as { project: Project };
+const { Content } = await render(project);
+const cover = project.data.cover ? covers[project.data.cover] : undefined;
+---
+<SiteLayout title={project.data.title} description={project.data.description} active="work">
+  <article class="tool-layout">
+    <header class="hero">
+      <p class="entry-meta">{project.data.year} / {project.data.status} / {project.data.role}</p>
+      {project.data.repository && <p><a href={project.data.repository} target="_blank" rel="noopener noreferrer">source repository</a></p>}
+      {project.data.website && <p><a href={project.data.website} target="_blank" rel="noopener noreferrer">project website</a></p>}
+      {cover && <Image class="work-cover work-cover-detail" src={cover} alt={`${project.data.title} preview`} width={760} height={440} fit="cover" dither="bayer-4" />}
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="section-link mono"><a href="/work/">← all work</a></p>
+  </article>
+</SiteLayout>

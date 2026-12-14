@@ -15,7 +15,6 @@ const toc = (headings as MarkdownHeading[]).filter((heading: MarkdownHeading) =>
 ---
 <SiteLayout title={post.data.title} description={post.data.description} active="writing">
   <article class="tool-layout">
-    <header class="hero"><h1>{post.data.title}</h1><p class="lead">{post.data.description}</p><p class="entry-meta">{post.data.date.toISOString().slice(0,10)} / {post.data.tags.join(' / ')}</p></header>
     {toc.length > 0 && <nav class="article-toc" aria-label="Table of contents">
       <details open>
         <summary>contents</summary>
@@ -28,7 +27,7 @@ const toc = (headings as MarkdownHeading[]).filter((heading: MarkdownHeading) =>
   </article>
   <section class="section tool-layout article-discussion" aria-label="Discussion">
     <div class="section-heading"><h2>discussion</h2></div>
-    <ArticleDiscussion client:load slug={post.id}/>
+    <ArticleDiscussion client:visible={{ rootMargin: '200px' }} slug={post.id}/>
   </section>
 </SiteLayout>
 

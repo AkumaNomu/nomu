@@ -10,7 +10,7 @@ import DitherTool from '../../components/tools/DitherTool.svelte';
 export function getStaticPaths(){return tools.filter(tool=>tool.status === 'working').map(tool=>({params:{slug:tool.slug},props:{tool}}));}
 const {tool} = Astro.props;
 ---
-<SiteLayout title={tool.title} active="tools" description={tool.description}>
+<SiteLayout title={tool.title} active="tools">
   <div class="tool-layout tool-page">
     {tool.slug === 'json-formatter' && <JsonFormatter client:load />}
     {tool.slug === 'sha256' && <HashTool client:load />}

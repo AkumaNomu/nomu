@@ -35,14 +35,14 @@ Posts are rendered from the local Astro content collection at build time. Keep t
 
 After adding or changing a published post, build the site and run the post-index sync command for the intended environment. Confirm the generated article route and database slug match before testing discussion. Never sync test fixtures or production data from an untrusted preview.
 
-Astro's `src/content.config.ts` validates this frontmatter. The file name becomes the slug. Put `draft: true` to exclude a post from static routes.
+Astro's `src/content.config.ts` validates this frontmatter. The file name becomes the slug. Put `draft: true` to exclude a post from static routes. The social preview card is `public/social-card.png`, referenced by the shared page layout.
 
 **Then run `npm run db:sync`** against the intended Neon branch to register published posts for discussion. Draft and removed posts are marked inactive; comments are retained so the sync cannot silently erase discussions.
 
 ## Updating projects
 
-Edit `src/pages/work/index.astro` when real portfolio work is ready to publish. The page currently contains no sample or invented project entries.
+Edit `src/content/work/*.mdx` for project entries. The work index and case-study pages are generated from the validated content collection.
 
 ## Metadata
 
-Astro layout includes page title, description, canonical URL, robots metadata, Open Graph and Twitter card metadata. The site provides RSS, sitemap, and robots routes. Set `PUBLIC_SITE_URL` to the final domain before production. No social preview image is configured yet.
+Astro layout includes page title, description, canonical URL, robots metadata, Open Graph and Twitter card metadata. The site provides RSS, sitemap, and robots routes. Set `PUBLIC_SITE_URL` to the final domain before production.

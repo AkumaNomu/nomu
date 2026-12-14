@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && node scripts/patch-vercel-output.mjs",
+    "smoke:production": "node scripts/smoke-production.mjs",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
     "test": "vitest run",
@@ -16,6 +17,9 @@
     "db:migrate": "tsx scripts/migrate-neon.ts",
     "db:sync": "tsx scripts/sync-posts.ts",
     "auth:reset-password": "tsx scripts/reset-password.ts",
+    "auth:promote-admin": "tsx scripts/promote-admin.ts",
+    "auth:remove-account": "tsx scripts/remove-account.ts",
+    "auth:ban-account": "tsx scripts/ban-account.ts",
     "tokens:export": "node scripts/export-tokens.mjs"
   },
   "dependencies": {
@@ -23,6 +27,7 @@
     "@astrojs/mdx": "^8.1.1",
     "@astrojs/svelte": "^9.1.2",
     "@astrojs/vercel": "^11.0.18",
+    "@paper-design/shaders": "^0.0.82",
     "@thi.ng/pixel": "^7.5.38",
     "@thi.ng/pixel-dither": "^1.1.206",
     "@vercel/functions": "^3.11.0",
@@ -39,9 +44,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@sweetcorn/astro": "^0.5.0",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.23.1",
     "dotenv": "^17.4.2",
+    "sharp": "^0.35.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"

@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { favoriteSongs } from '../../data/music';
+---
+<SiteLayout title="music" active="music">
+  <section class="section tool-layout" aria-label="Favorite songs">
+    <ul class="flat-list music-list">
+      {favoriteSongs.map((song) => <li id={song.slug}>
+        <strong>{song.title}</strong>
+        <p>{song.artist} / {song.album}</p>
+      </li>)}
+    </ul>
+  </section>
+</SiteLayout>

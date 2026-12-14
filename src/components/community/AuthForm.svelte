@@ -21,10 +21,11 @@
       configured = data.configured; registrationEnabled = data.registrationEnabled === true; user = data.user;
     } catch { configured = false; registrationEnabled = false; }
   });
-  async function submit() {
+  async function submit(event: SubmitEvent) {
     busy = true; error = ''; status = '';
     try {
-      const token = (document.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? '');
+      const form = event.currentTarget as HTMLFormElement;
+      const token = form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? '';
       const response = await fetch(`/api/auth/${mode}`, {
         method:'POST', headers: {'content-type':'application/json'}, credentials:'same-origin',
         body:JSON.stringify({username,password,turnstileToken:token})

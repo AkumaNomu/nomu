@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import svelte from '@astrojs/svelte';
 import vercel from '@astrojs/vercel';
+import sweetcorn from '@sweetcorn/astro';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -36,7 +37,7 @@ export default defineConfig({
       rehypePlugins: [[rehypeKatex, { trust: false, strict: 'error' }]]
     })
   },
-  integrations: [svelte(), mdx()],
+  integrations: [svelte(), mdx(), sweetcorn()],
   adapter: vercel(),
   devToolbar: { enabled: false }
 });

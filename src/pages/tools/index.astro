@@ -3,6 +3,5 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ToolDirectory from '../../components/tools/ToolDirectory.svelte';
 ---
 <SiteLayout title="tools" active="tools">
-  <section class="hero"><h1>the tool index.</h1><p class="lead">Small tools for file work, cryptography, and development.</p></section>
   <div class="tool-layout"><ToolDirectory client:load /></div>
 </SiteLayout>

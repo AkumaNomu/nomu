@@ -1,18 +1,19 @@
 import type { APIRoute } from 'astro';
 import { isDatabaseConfigured } from '../../../../lib/server/config';
-import { currentProfile } from '../../../../lib/server/auth';
+import { requireActiveProfile } from '../../../../lib/server/auth';
 import { neonPool } from '../../../../lib/server/neon-auth';
 import { json, rejectCrossOrigin } from '../../../../lib/server/http';
 import { enforceRateLimit } from '../../../../lib/server/rate-limit';
+import { validUuid } from '../../../../lib/security/validation';
 export const prerender = false;
 export const DELETE: APIRoute = async (context) => {
   if (rejectCrossOrigin(context)) return json({ error: 'Invalid request origin.' }, 403);
   const id = context.params.id;
-  if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'Invalid comment.' }, 400);
+  if (!validUuid(id)) return json({ error: 'Invalid comment.' }, 400);
   if (!isDatabaseConfigured()) return json({ error: 'Community not configured.' }, 503);
   const ipLimited = await enforceRateLimit(context, { scope: 'comment-delete-ip', limit: 20, windowSeconds: 60 });
   if (ipLimited) return ipLimited;
-  const actor = await currentProfile(context);
+  const actor = await requireActiveProfile(context);
   if (!actor) return json({ error: 'Log in.' }, 401);
   const userLimited = await enforceRateLimit(context, { scope: 'comment-delete-user', userId: actor.id, limit: 10, windowSeconds: 60 });
   if (userLimited) return userLimited;

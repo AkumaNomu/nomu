@@ -14,7 +14,7 @@ You are maintaining NOMU / WWW, a small personal portfolio, writing archive, and
 
 ## Before coding
 
-1. Read `README.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/BACKEND.md`, and `docs/SECURITY.md`.
+1. Read `README.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/BACKEND.md`, `docs/SECURITY.md`, and `docs/IMPLEMENTATION_STATUS.md`.
 2. Run `npm ci`, `npm run check`, `npm test`, `npm run build`; log the exact errors.
 3. Add `.env` from `.env.example`, never print/share secrets. Ask the owner for missing credentials; do not invent them.
 4. Check installed Astro 7 / Better Auth / Neon API signatures against current official docs before changing dependencies. Keep the lockfile pinned.
@@ -25,15 +25,17 @@ You are maintaining NOMU / WWW, a small personal portfolio, writing archive, and
 - New tool: create Svelte component in `src/components/tools`, register it in `src/data/tools.ts`, render from `src/pages/tools/[slug].astro`, write limits/privacy and test edge cases. Do not label a placeholder working.
 - New MDX post: place in `src/content/writing/*.md[x]` with `title`, `description`, `date`, `tags`, `draft`, then run `npm run db:sync` in the target environment. A published post without a matching DB record cannot receive votes/comments.
 - Shared styles: add tokens to `src/styles/tokens.css`, styling to `global.css`, not scattered inline colors. Maintain contrast and focus visibility.
-- API routes require `export const prerender = false`, server-side input validation, verified Better Auth sessions, origin checks for mutations, role/ownership checks before Neon SQL writes, and no-store responses.
+- API routes require `export const prerender = false`, server-side input validation, origin checks for mutations, route-specific authorization, and no-store responses. Mutations require verified Better Auth sessions except the anonymous comment-report route, which is insert-only, rate-limited, and cannot read report data.
 - Secrets must never reach browser islands. Never import `src/lib/server/**` into Svelte or prefix server secrets with `PUBLIC_`.
-- Every mutation MUST authorize explicitly. Never trust caller-provided `user_id` or `role`.
+- Every mutation MUST authorize explicitly. Anonymous reporting is allowed only for published comments through `/api/comments/:id/report`; never trust caller-provided `user_id` or `role`.
 - Keep user text escaped; do not use `{@html}` on comments. User accounts have no email recovery; don't pretend otherwise.
 
-## First recommended Codex task
+## Current handoff
 
-> Install dependencies, run Astro type checks and Vitest, fix compile/runtime issues with minimal changes, test responsive layout at 390/768/1440 px, connect a disposable Neon branch, apply migrations, sync sample posts, exercise register/login/logout/comment/upvote/delete paths, and report every remaining security or deployment blocker. Preserve the product's old-web visual direction.
+The app is deployed at `https://nomu-y2k.vercel.app`; Preview and Production have been smoke-checked. Tests, Astro/TypeScript checks, the production dependency audit, and Vercel build pass. Read `docs/IMPLEMENTATION_STATUS.md` before release work. Keep public registration disabled until valid Turnstile credentials are configured in Vercel and tested on the production hostname. The Neon project is on its free plan: history retention is six hours and scheduled snapshots require a paid plan. Do not upgrade or enable registration without an owner decision.
+
+The upstream owner's bio, six projects, nine published MDX posts, and music metadata are imported. The 13-song music list is file-backed. Trusted commands cover password reset, admin promotion, account removal, and member bans/session revocation. Shared libraries used internally must not become public site content or dependency lists.
 
 ## Known intentional non-features
 
-No video-downloader backend, no real cloud file conversion service, no email/password recovery flow, no full moderation dashboard, no notifications, no social feed, no threaded comments, no infinite pagination, no media uploads, no production rate-limiting service. Do not claim otherwise.
+No video-downloader backend, real cloud file conversion service, email/password recovery flow, full moderation dashboard, notifications, social feed, threaded comments, infinite pagination, or media uploads. Do not claim otherwise. API abuse limits are atomic Neon-backed controls shared across function instances; there is no external rate-limiting provider or configured Vercel Firewall policy.

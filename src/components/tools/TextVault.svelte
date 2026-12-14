@@ -7,6 +7,12 @@
   let result = '';
   let error = '';
   let busy = false;
+  function clearResult() { result = ''; error = ''; }
+  async function copyResult() {
+    if (!result) return;
+    try { await navigator.clipboard.writeText(result); }
+    catch { error = 'Clipboard access is unavailable.'; }
+  }
   const toB64 = (bytes: Uint8Array) => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
   const fromB64 = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function keyFrom(salt: Uint8Array) {
@@ -37,16 +43,21 @@
         const clear = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, cipher);
         result = new TextDecoder('utf-8', { fatal:true }).decode(clear);
       }
-    } catch (e) { error = e instanceof Error && e.message.includes('passphrase') ? e.message : 'Operation failed. Check the passphrase and input format.'; }
+    } catch (e) {
+      const message = e instanceof Error ? e.message : '';
+      error = message.includes('passphrase') || message.startsWith('Input must be')
+        ? message
+        : 'Operation failed. Check the passphrase and input format.';
+    }
     finally { busy = false; }
   }
 </script>
 <section class="tool-frame"><div class="tool-frame-heading">Encrypted notes</div><div class="tool-frame-content">
   <p class="status">This is a small browser cryptography utility, not an audited password manager. Never use it as your only copy of irreplaceable secrets.</p>
-  <label class="form-field" for="vault-input"><span>text or encrypted NOMU string</span><textarea id="vault-input" class="textarea" rows="7" bind:value={message}></textarea></label>
-  <label class="form-field" for="vault-pass"><span>passphrase (minimum 12 characters)</span><input id="vault-pass" class="input" type="password" autocomplete="off" bind:value={passphrase} /></label>
+  <label class="form-field" for="vault-input"><span>text or encrypted NOMU string (max 30,000 characters)</span><textarea id="vault-input" class="textarea" rows="7" maxlength="30000" disabled={busy} bind:value={message} on:input={clearResult}></textarea></label>
+  <label class="form-field" for="vault-pass"><span>passphrase (minimum 12 characters)</span><input id="vault-pass" class="input" type="password" autocomplete="off" disabled={busy} bind:value={passphrase} on:input={clearResult} /></label>
   <div class="actions"><button class="button" disabled={busy} on:click={() => run('encrypt')}>encrypt →</button><button class="button secondary" disabled={busy} on:click={() => run('decrypt')}>decrypt →</button></div>
   {#if error}<p class="status error" role="alert">{error}</p>{/if}
-  {#if result}<label class="form-field" for="vault-result"><span>result</span><textarea id="vault-result" class="textarea" readonly rows="7" value={result}></textarea></label><button class="button secondary" on:click={() => navigator.clipboard.writeText(result)}>copy result</button>{/if}
+  {#if result}<label class="form-field" for="vault-result"><span>result</span><textarea id="vault-result" class="textarea" readonly rows="7" value={result}></textarea></label><button class="button secondary" on:click={copyResult}>copy result</button>{/if}
 </div></section>
 <style>.actions {display:flex;gap:.65rem;flex-wrap:wrap;margin-block:1rem;}</style>

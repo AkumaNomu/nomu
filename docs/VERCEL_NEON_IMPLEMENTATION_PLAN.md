@@ -1,6 +1,6 @@
 # NOMU / WWW: implementation and deployment handoff
 
-Date: 2026-11-06. Status: implementation in progress; see [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for observed changes, checks, deployment state, and open launch gates.
+Date: 2026-11-06. This is the implementation handoff and detailed target plan. The site has since been implemented and deployed; use [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for current evidence, deployment IDs, remaining launch gates, and any checklist items still open.
 
 ## 1. Read this first
 
@@ -12,7 +12,7 @@ The owner requested a complete implementation of the documented launch features,
 
 These decisions supersede the Supabase-specific requirements in the existing `AGENTS.md` and documentation. They do not supersede the design, privacy, security, or static-rendering requirements. Translate `auth.getUser()` into the replacement auth library's verified server-session check; do not simply remove authentication checks.
 
-This file is a handoff to the implementing agent. Writing it has not installed dependencies, configured infrastructure, migrated data, or deployed the site. Recheck all observed repository and account state before execution.
+This file records the intended implementation sequence. It predates the current deployment. Recheck the implementation status and live provider state before performing any remaining item; do not treat this plan's original observations as current facts.
 
 ### Preserve these contracts
 
@@ -70,7 +70,7 @@ If the auth prototype cannot meet these requirements, document the exact failure
 
 6. Fix baseline compile/runtime problems with minimal changes before feature work. Preserve and commit the generated `package-lock.json`; use `npm ci` for subsequent clean installs and CI.
 7. Inventory every page, API route, component, test, script, placeholder, environment variable, and external service. Verify whether any live Supabase users, comments, votes, deployment, or domain already exist before choosing a migration path.
-8. Start the actual Astro application and capture representative pages at 390/768/1440px. `static-preview.html` and existing screenshots are visual references, not application verification.
+8. Start the actual Astro application and capture representative pages at 390/768/1440px. Only rendered Astro routes count as implementation verification.
 9. Create `docs/IMPLEMENTATION_STATUS.md` with completed steps, command results, unresolved blockers, chosen package versions, and environment identifiers. Record identifiers only where appropriate; never record credentials, cookies, or passwords.
 
 **Exit gate:** a reproducible local baseline, lockfile, known failures, and a verified inventory. Clearly distinguish a broken baseline from newly introduced failures.
@@ -195,19 +195,19 @@ This phase is required by the owner's explicit follow-up. Implement it as part o
 
 ## 8. Phase F: production security and operations
 
-1. Build a route-by-route matrix listing methods, public/private status, validated inputs, session requirement, role/ownership checks, rate limits, and response caching. Include raw auth-library endpoints, not just custom wrappers.
+1. [x] Build a route-by-route matrix listing methods, public/private status, validated inputs, session requirement, role/ownership checks, rate limits, and response caching. Include raw auth-library endpoints, not just custom wrappers. See [API_ROUTE_MATRIX.md](API_ROUTE_MATRIX.md).
 2. Validate body size, JSON content type, username normalization, password limits, slug format, comment length, record IDs, and return URLs on the server. Use parameterized SQL exclusively. Bound database timeouts and error payloads.
 3. Keep every mutating route protected against cross-origin requests, including login/logout and auth-library mutations. Ensure error paths do not accidentally omit security/cache headers.
 4. Enforce author/admin-only deletion and member/admin-only community writes. Test missing profiles and banned users. Define bans to revoke access to mutation routes and sessions as supported; document whether existing content remains visible. Do not silently delete historical content on ban.
 5. Add durable distributed limits for registration, login, comment creation, votes, and sensitive admin actions. Use Vercel Firewall where supported by the selected plan, plus account-keyed application controls where necessary. An in-memory Map or the existing non-atomic cooldown is not sufficient.
 6. Choose limits from expected traffic and abuse risk; document thresholds, windows, storage, trusted client-address handling, and failure behavior. Exercise concurrent requests across instances. Return clear 429 responses and retry guidance without leaking account existence.
 7. Verify Turnstile server-side, including allowed hostname/action when configured. Test missing, malformed, repeated, expired, and wrong-host tokens. Protect secrets; do not enable public registration until protections pass.
-8. Avoid username enumeration through login errors. Explicitly document any accepted availability disclosure during registration. Prevent account/profile races with transactions or a tested compensating mechanism.
+8. [x] Avoid username enumeration through login errors. Explicitly document any accepted availability disclosure during registration. Prevent account/profile races with transactions or a tested compensating mechanism. Login errors are generic; signup's availability disclosure is recorded in `BACKEND.md`; profile-creation failure deletes the newly created Better Auth user.
 9. Add HTTPS-appropriate security headers and a tested CSP compatible with Astro, Shiki, KaTeX, and Turnstile. Do not add broad wildcards or `unsafe-eval` as an unexplained shortcut. Match supported CSP configuration to the installed Astro adapter.
 10. Confirm secret files are ignored. Review built assets, public source maps if enabled, logs, and screenshots for leaked credentials. Never publish `.env`, `.vercel` pulled secrets, browser auth state, passwords, or database dumps.
 11. Document comment hiding/deletion, admin promotion, bans, abuse handling, data retention, account removal requests, and privacy contact procedures. A tested restricted CLI/database procedure is sufficient; no moderation dashboard is required.
 12. Configure operational visibility: deployment failures, API errors/latency, database connections/query errors, registration spikes, rate limits, and spend alerts. Do not log request bodies, comments, passwords, aliases, cookies, or tokens.
-13. Set backup/retention appropriate to the selected Neon plan. Rehearse restore into an isolated target and prove data/application checks pass. Document recovery steps, expected data-loss window, recovery time, and who can execute them.
+13. [ ] Set backup/retention appropriate to the selected Neon plan. Rehearse restore into an isolated target and prove data/application checks pass. Document recovery steps, expected data-loss window, recovery time, and who can execute them. The manual restore rehearsal and branch-based runbook are complete; Free currently provides six-hour history plus one expiring manual snapshot, the full cutover RTO remains unmeasured, and recurring backup frequency/retention needs owner approval.
 14. Document secret rotation and session invalidation. If internal alias lookup depends on a secret/domain, preserve it securely and require a tested account-mapping migration before changing it.
 
 **Exit gate:** registration remains disabled until abuse controls pass; known launch-critical security findings are fixed; recovery and moderation are executable.
@@ -350,20 +350,22 @@ Do not use a Neon database password in browser code. The replacement stack must 
 
 ## 13. Definition of done
 
-- [ ] Reproducible install, committed lockfile, passing type checks/tests/production build.
-- [ ] Static Astro/Svelte site retains the documented light old-web design and responsive layout.
-- [ ] All documented launch pages contain approved content and working links.
-- [ ] Posts load from repository MDX; drafts stay private; `.md` compatibility remains.
-- [ ] Automatic TOC, LaTeX math, highlighted code, progressive copy, rich Markdown, and no-JS reading pass.
-- [ ] Article URLs and the Neon publication index match, with safe inactive-post handling.
-- [ ] Username-only account lifecycle, admin recovery, comments, votes, authorization, and bans pass.
-- [ ] Five browser tools pass documented limits, edge cases, accessibility, and local-privacy checks.
-- [ ] No Supabase dependency remains in runtime, deployment configuration, or operational commands.
-- [ ] Secrets, session protection, CSP, Turnstile, durable limits, and raw auth endpoint guards are verified.
-- [ ] Performance targets are measured; unresolved exceptions are disclosed rather than hidden.
-- [ ] Production Vercel domain and Neon backend are verified end to end.
-- [ ] Monitoring, moderation, backup restore, application rollback, and account recovery are usable.
-- [ ] Documentation matches the actual release; no deferred media feature is advertised as working.
+- [x] Reproducible clean install from the pinned lockfile, with passing type checks/tests/production build. An isolated `npm ci` installed 562 packages; npm emitted an esbuild `allowScripts` notice, but the clean copy passed `npm run check` and `npm run build`; the current workspace passes 46 tests across 10 files, a 64-file check, and the production build.
+- [x] Static Astro/Svelte site retains the documented light old-web design and responsive layout; responsive checks at 360/390/768/1440px report no horizontal overflow.
+- [x] Approved owner biography, project, writing, song, and utility content is present; all 23 current sitemap URLs return 200.
+- [x] Posts load from repository MDX; both actual drafts return 404; the content loader supports `.md` and `.mdx`.
+- [x] Generated TOC, LaTeX, highlighted code, copy controls, rich Markdown, and static reading output verified. The published playlist article shows TOC/code; a local build of the math draft verified KaTeX, TOC, Shiki, and copy-control output, then restored the draft.
+- [x] Article URLs and Neon publication index were synchronized on staging and production; inactive posts are handled by the sync process.
+- [ ] Username-only account lifecycle, admin recovery, comments, votes, authorization, and bans pass. Staging lifecycle and CLI/unit checks pass; the confirmation-gated admin-promotion command now supports first-admin bootstrap. No live banned-account integration was run.
+- [x] All six working browser tools pass the documented limit, edge-case, accessibility, and local-privacy matrix. Chrome 156 covers text limits and malformed inputs, file hashing, AES-GCM failure/size limits, image conversion, and all six dither algorithms plus output bounds. Firefox 159.0.1 verifies all six tools at 360/390/768/1440px; functional Base64/JSON/SHA-256/AES-GCM/image-conversion/dithering flows; unsupported MIME and malformed PNG rejection; and image/dither 15 MB and hash 25 MB limits. Each tool route scores 100 for Lighthouse accessibility, best practices, and SEO; keyboard focus/encoding and clipboard-denial feedback pass. Source inspection confirms the tools do not upload inputs. Evidence is in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) and [PERFORMANCE.md](PERFORMANCE.md).
+- [x] No Supabase dependency remains in runtime dependencies, deployment configuration, or operational commands; legacy Supabase migration history is retained only as documentation/history.
+- [ ] Secrets, session protection, CSP, Turnstile, durable limits, and raw auth endpoint guards are verified. CSP, session, limits, auth guards, and Neon `sslmode=verify-full` are verified; live Turnstile verification awaits owner keys, and registration correctly remains disabled.
+- [x] Performance targets are measured and disclosed: mobile Lighthouse scores 100 on the homepage, representative article, and image-dither tool. Their median LCP values are 842 ms, 940 ms, and 824 ms, respectively, with zero CLS. The corrected article layout transfers 172,256 B across nine requests, 10.8% below the 193,201 B baseline; the earlier 46.7% figure used distorted image dimensions and is superseded. See [PERFORMANCE.md](PERFORMANCE.md).
+- [x] Production Vercel deployment and Neon backend are live; public smoke checks pass and the account/community lifecycle passed on isolated staging.
+- [ ] Monitoring, moderation, backup restore, application rollback, and account recovery are usable. Reporting, CLI recovery, and restore rehearsal exist; manual Vercel/Neon log checks are documented. A daily GET-only GitHub smoke workflow is authored but awaits push to the default branch, Actions enablement, and notification configuration. Recurring backups remain unconfigured.
+- [x] Documentation matches the actual release and clearly identifies deferred media features; the four supplied libraries are absent from rendered public-page content.
+
+Current launch decisions still required: provide production Turnstile keys or keep registration disabled; set a privacy/account-request contact channel; decide whether to retain Neon Free or approve a paid recurring-backup plan. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for deployment IDs and verification details.
 
 ## 14. Official references to recheck during implementation
 

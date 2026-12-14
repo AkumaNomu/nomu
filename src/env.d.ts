@@ -1,4 +1,5 @@
 /// <reference types="astro/client" />
+/// <reference path="../node_modules/@sweetcorn/astro/image-props.d.ts" />
 declare namespace App {
   interface Locals {
     user: import('better-auth').User | null;

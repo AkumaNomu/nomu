@@ -29,7 +29,10 @@ self.addEventListener('message', async (event: MessageEvent<Request>) => {
     else ditherWith(algorithm === 'atkinson' ? ATKINSON : FLOYD_STEINBERG, pixels);
 
     const outputCanvas = new OffscreenCanvas(width, height);
-    pixels.blitCanvas(outputCanvas);
+    // blitCanvas checks HTMLCanvasElement, which is undefined inside a worker.
+    const outputContext = outputCanvas.getContext('2d');
+    if (!outputContext) throw new Error('Canvas is unavailable.');
+    outputContext.putImageData(pixels.toImageData(), 0, 0);
     const blob = await outputCanvas.convertToBlob({ type: 'image/png' });
     self.postMessage({ ok: true, blob, width, height } satisfies Result);
   } catch (error) {

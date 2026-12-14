@@ -12,11 +12,20 @@ const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` :
 
 export const isNeonConfigured = Boolean(databaseUrl && authSecret && siteUrl);
 
+export function withVerifiedSslMode(connectionString: string): string {
+  const url = new URL(connectionString);
+  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') {
+    throw new Error('DATABASE_URL must use PostgreSQL.');
+  }
+  url.searchParams.set('sslmode', 'verify-full');
+  return url.toString();
+}
+
 let pool: Pool | undefined;
 function getPool() {
   if (!databaseUrl) throw new Error('DATABASE_URL is required.');
   if (!pool) {
-    pool = new Pool({ connectionString: databaseUrl, max: 2, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 5_000 });
+    pool = new Pool({ connectionString: withVerifiedSslMode(databaseUrl), max: 2, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 5_000 });
     attachDatabasePool(pool);
   }
   return pool;

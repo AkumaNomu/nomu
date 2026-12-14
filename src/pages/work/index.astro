@@ -1,6 +1,23 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import maiCover from '../../assets/work/mai.webp';
+type Project = CollectionEntry<'work'>;
+const projects = ((await getCollection('work')) as Project[]).sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const covers: Record<string, ImageMetadata> = { mai: maiCover };
 ---
 <SiteLayout title="work" active="work">
-  <section class="hero"><h1>work</h1></section>
+  <section class="section tool-layout" aria-label="Selected projects">
+    <ul class="flat-list work-list">
+      {projects.map((project) => { const cover = covers[project.id]; return <li>
+        {cover && <a class="work-cover-link" href={`/work/${project.id}/`} aria-label={`Open ${project.data.title}`}><Image class="work-cover" src={cover} alt="" width={560} height={320} fit="cover" dither="bayer-4" /></a>}
+        <div class="entry-meta">{project.data.year} / {project.data.status} / {project.data.role}</div>
+        <a href={`/work/${project.id}/`}><strong>{project.data.title}</strong></a>
+        <p>{project.data.description}</p>
+        <p class="entry-meta">{project.data.technologies.join(' · ')}</p>
+      </li>; })}
+    </ul>
+  </section>
 </SiteLayout>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f4e9"/>
+  <rect x="23" y="23" width="1154" height="584" fill="none" stroke="#30245b" stroke-width="3"/>
+  <rect x="40" y="40" width="1120" height="22" fill="#c3ef26"/>
+  <path d="M40 40h48v22H64V50H40zm96 0h24v10h-12v12h-12zm72 0h48v10h-24v12h-24zm96 0h24v22h-24zm72 0h48v10h-24v12h-24zm96 0h24v22h-24zm72 0h48v10h-24v12h-24zm96 0h24v22h-24zm72 0h48v10h-24v12h-24zm96 0h24v22h-24zm72 0h48v10h-24v12h-24zm96 0h48v22h-24V50h-24z" fill="#f7f4e9" opacity=".88"/>
+  <rect x="40" y="84" width="12" height="12" fill="#7c2ca5"/>
+  <rect x="64" y="84" width="12" height="12" fill="#c3ef26"/>
+  <rect x="88" y="84" width="12" height="12" fill="#30245b"/>
+  <text x="40" y="292" fill="#171528" font-family="Times New Roman, Times, serif" font-size="168" letter-spacing="-8">NOMU</text>
+  <text x="525" y="289" fill="#7c2ca5" font-family="Times New Roman, Times, serif" font-size="64">/ www</text>
+  <rect x="44" y="324" width="1088" height="3" fill="#30245b"/>
+  <text x="44" y="388" fill="#171528" font-family="Times New Roman, Times, serif" font-size="39">projects / words / music / tools</text>
+  <text x="44" y="445" fill="#58536a" font-family="Times New Roman, Times, serif" font-size="26">An independent corner of the web by Abdelmalek.</text>
+  <rect x="44" y="511" width="212" height="43" fill="#fffdf6" stroke="#30245b" stroke-width="2"/>
+  <text x="59" y="540" fill="#172f96" font-family="Times New Roman, Times, serif" font-size="23" text-decoration="underline">nomu-y2k.vercel.app</text>
+  <g shape-rendering="crispEdges" opacity=".9">
+    <rect x="890" y="380" width="42" height="42" fill="#c3ef26"/>
+    <rect x="932" y="380" width="42" height="42" fill="#30245b"/>
+    <rect x="974" y="380" width="42" height="42" fill="#7c2ca5"/>
+    <rect x="1016" y="380" width="42" height="42" fill="#c3ef26"/>
+    <rect x="1058" y="380" width="42" height="42" fill="#30245b"/>
+    <rect x="890" y="422" width="42" height="42" fill="#30245b"/>
+    <rect x="974" y="422" width="42" height="42" fill="#c3ef26"/>
+    <rect x="1058" y="422" width="42" height="42" fill="#7c2ca5"/>
+    <rect x="890" y="464" width="42" height="42" fill="#7c2ca5"/>
+    <rect x="932" y="464" width="42" height="42" fill="#c3ef26"/>
+    <rect x="974" y="464" width="42" height="42" fill="#30245b"/>
+    <rect x="1016" y="464" width="42" height="42" fill="#7c2ca5"/>
+    <rect x="1058" y="464" width="42" height="42" fill="#c3ef26"/>
+  </g>
+</svg>

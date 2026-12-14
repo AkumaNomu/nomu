@@ -4,7 +4,7 @@
 
 ```text
 Browser (HTML/CSS static, Svelte islands when needed)
-  ├── /, /work/, /about/                 Astro HTML
+  ├── /, /work/, /work/[slug]/, /about/, /music/  Astro HTML
   ├── /writing/, /writing/[slug]/       Astro + MDX static HTML
   │      └── ArticleDiscussion.svelte  calls /api/posts/* + /api/auth/me
   ├── /tools/, /tools/[slug]/           Astro + one tool island per page
@@ -22,7 +22,9 @@ src/
   styles/tokens.css             canonical visual tokens
   styles/global.css             components/layout responsive CSS
   content.config.ts             MDX schema
-  content/writing/*.{md,mdx}    posts (demo examples included)
+  content/writing/*.{md,mdx}    published and draft posts
+  content/work/*.{md,mdx}       project case studies
+  data/music.ts                 favorite-song metadata
   data/tools.ts                 searchable tool registry and metadata
   components/tools/*.svelte     tiny browser tools and directory
   components/community/*.svelte public account/discussion UI
