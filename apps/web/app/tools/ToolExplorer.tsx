@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
 import { ArrowIcon, SearchIcon } from "@personal/design-system";
-import { Contrast, Download, Image as ImageIcon, Key, Lock, Monitor, Palette, RefreshCw, SplitSquareHorizontal, Timer } from "lucide-react";
+import { Contrast, Download, Image as ImageIcon, KanbanSquare, Key, Lock, Monitor, Palette, RefreshCw, SplitSquareHorizontal, Timer } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dropdown } from "@/components/ui/Dropdown";
 import styles from "./page.module.css";
@@ -133,6 +133,7 @@ export function ToolGlyph({ kind, large = false }: { kind: ToolKind; large?: boo
   return (
     <span aria-hidden="true" className={`${styles.glyph} ${large ? styles.glyphLarge : ""}`}>
       {kind === "timer" && <Timer />}
+      {kind === "kanban" && <KanbanSquare />}
       {kind === "contrast" && <Contrast />}
       {kind === "split" && <SplitSquareHorizontal />}
       {kind === "palette" && <Palette />}

@@ -1,5 +1,6 @@
 export const tools = [
   { slug: "focus-timer", name: "Focus Timer", description: "A minimal timer for deep work sessions.", status: "Live", category: "Focus", icon: "timer" },
+  { slug: "kanban-board", name: "Kanban Board", description: "A local-first board for tracking work.", status: "Live", category: "Focus", icon: "kanban" },
   { slug: "contrast-checker", name: "Contrast Checker", description: "Check text contrast for accessibility.", status: "Live", category: "Accessibility", icon: "contrast" },
   { slug: "prompt-splitter", name: "Prompt Splitter", description: "Split long prompts into clear sections.", status: "Experimental", category: "Writing", icon: "split" },
   { slug: "palette-ratio-checker", name: "Palette Ratio Checker", description: "Check contrast balance across a palette.", status: "Experimental", category: "Design", icon: "palette" },

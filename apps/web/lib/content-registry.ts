@@ -10,6 +10,7 @@ import Fmhy from "@/content/resources/fmhy.mdx";
 import PiracyGuide from "@/content/resources/piracy-guide.mdx";
 import ContrastCheckerTool from "@/content/tools/contrast-checker.mdx";
 import FocusTimerTool from "@/content/tools/focus-timer.mdx";
+import KanbanBoardTool from "@/content/tools/kanban-board.mdx";
 import PaletteRatioCheckerTool from "@/content/tools/palette-ratio-checker.mdx";
 import PromptSplitterTool from "@/content/tools/prompt-splitter.mdx";
 import KatexSupport from "@/content/blog/archived/katex-support.mdx";
@@ -21,7 +22,7 @@ import NomusV3 from "@/content/blog/archived/nomus-v3.mdx";
 import SoTheyWantToBanPornMyTwoCents from "@/content/blog/so-they-want-to-ban-porn-my-two-cents.mdx";
 import TryingToMakePlaylistsFlowBetter from "@/content/blog/archived/trying-to-make-playlists-flow-better.mdx";
 import WhyAreStudyAgenciesSuchAScam from "@/content/blog/why-are-study-agencies-such-a-scam.mdx";
-import WereOnlyHuman from "@/content/blog/were-only-human.mdx";
+import RulerOfEverything from "@/content/blog/ruler-of-everything.mdx";
 
 export type MdxContent = ComponentType<Record<string, never>>;
 
@@ -35,7 +36,7 @@ export const blogRegistry = {
   "katex-support": KatexSupport,
   "nomus-first-post": NomusFirstPost,
   "markdown-test-post": MarkdownTestPost,
-  "were-only-human": WereOnlyHuman,
+  "ruler-of-everything": RulerOfEverything,
 } satisfies Record<string, MdxContent>;
 
 export const projectRegistry = {
@@ -54,6 +55,7 @@ export const resourceRegistry = {
 
 export const toolRegistry = {
   "focus-timer": FocusTimerTool,
+  "kanban-board": KanbanBoardTool,
   "contrast-checker": ContrastCheckerTool,
   "prompt-splitter": PromptSplitterTool,
   "palette-ratio-checker": PaletteRatioCheckerTool,

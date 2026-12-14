@@ -1,0 +1,37 @@
+.wrap { display: grid; gap: 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.hint { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.addColumn { display: flex; gap: 0.5rem; }
+.input, .textarea { min-height: 42px; border: 1px solid var(--line); border-radius: 0.65rem; background: transparent; color: inherit; font: inherit; font-size: 0.85rem; padding: 0.5rem 0.7rem; }
+.textarea { width: 100%; resize: vertical; line-height: 1.5; }
+.input:focus-visible, .textarea:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.button, .buttonSecondary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 42px; border-radius: 0.65rem; padding: 0.5rem 0.8rem; font-size: 0.82rem; font-weight: 650; cursor: pointer; border: 1px solid var(--foreground); }
+.button { background: var(--foreground); color: var(--background); }
+.buttonSecondary { background: transparent; color: var(--foreground); }
+.button:disabled, .buttonSecondary:disabled { opacity: 0.4; cursor: not-allowed; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem; }
+.column { display: grid; align-content: start; gap: 0.6rem; border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--foreground) 2.5%, transparent); padding: 0.7rem; min-height: 12rem; }
+.columnHead { display: flex; align-items: center; gap: 0.5rem; }
+.columnTitle { flex: 1; min-width: 0; border: 0; border-bottom: 1px solid transparent; background: transparent; font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0; }
+.columnTitle:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.count { display: inline-grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 1px solid var(--soft-line); border-radius: 50%; font-size: 0.7rem; color: var(--muted-strong); }
+.iconButton { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.iconButton:hover { color: var(--foreground); border-color: var(--line); }
+.cards { display: grid; gap: 0.5rem; }
+.card { border: 1px solid var(--line); border-radius: 0.75rem; background: var(--paper); padding: 0.6rem 0.65rem; cursor: grab; }
+.card:active { cursor: grabbing; }
+.card:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.cardMain { display: grid; gap: 0.3rem; width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0; }
+.cardMain strong { font-size: 0.86rem; font-weight: 650; }
+.cardMain span { color: var(--muted); font-size: 0.78rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cardActions { display: flex; gap: 0.15rem; margin-top: 0.4rem; }
+.cardActions button { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 0; border-radius: 0.4rem; background: transparent; color: var(--muted); cursor: pointer; }
+.cardActions button:hover { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 7%, transparent); }
+.empty { margin: 0; border: 1px dashed var(--soft-line); border-radius: 0.6rem; padding: 0.8rem; color: var(--muted); font-size: 0.78rem; text-align: center; }
+.addCard { display: flex; gap: 0.4rem; }
+.addCard .input { flex: 1; min-width: 0; }
+.dialogBackdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--foreground) 28%, transparent); }
+.dialog { display: grid; gap: 0.8rem; width: min(100%, 26rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); padding: 1.1rem; }
+.dialog label { display: grid; gap: 0.35rem; font-size: 0.75rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-strong); }
+.dialogActions { display: flex; gap: 0.5rem; }
+@media (max-width: 700px) { .board { grid-auto-columns: minmax(13rem, 85vw); } }

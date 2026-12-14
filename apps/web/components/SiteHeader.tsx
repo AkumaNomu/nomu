@@ -33,8 +33,8 @@ const links = [
   {href: "/about", label: "About", icon: User }
 ] as const;
 
-// Games, Tools, Music and Resources stay routable but are hidden from the main site nav.
-const visibleLinks = links.filter((link) => link.href !== "/games" && link.href !== "/tools" && link.href !== "/music" && link.href !== "/resources");
+// Games, Music and Resources stay routable but are hidden from the main site nav.
+const visibleLinks = links.filter((link) => link.href !== "/games" && link.href !== "/music" && link.href !== "/resources");
 
 function applyPreferences(preferences: Preferences) {
   const root = document.documentElement;
